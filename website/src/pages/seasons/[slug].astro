@@ -1,51 +1,61 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getFormEpisodes } from '../../lib/forms';
+import { getSeriesSeason, getSeriesSeasons } from '../../lib/seasons';
 import { WORLD_PARTS, getPart } from '../../lib/parts';
+import { getCountryEpisode, isAmericasPart } from '../../lib/countries';
 import { withBase } from '../../lib/base';
 
 export function getStaticPaths() {
-  return [{ params: { slug: 'the-forms' } }, ...WORLD_PARTS.map((part) => ({ params: { slug: part.slug } }))];
+  return [
+    ...getSeriesSeasons().map((season) => ({ params: { slug: season.slug } })),
+    ...WORLD_PARTS.map((part) => ({ params: { slug: part.slug } })),
+  ];
 }
 
 const { slug } = Astro.params;
-const forms = slug === 'the-forms' ? getFormEpisodes() : [];
-const part = slug === 'the-forms' ? undefined : getPart(slug as string);
-if (slug !== 'the-forms' && !part) throw new Error(`Unknown part: ${slug}`);
+const series = getSeriesSeason(slug as string);
+const part = series ? undefined : getPart(slug as string);
+if (!series && !part) throw new Error(`Unknown season or part: ${slug}`);
 ---
 
-<Layout title={`${part?.title ?? 'The forms'} — The Architecture of Rule`} description={part?.scope ?? 'Twelve episodes that fix the words the series uses.'}>
-  {part ? (
+<Layout
+  title={`${series?.title ?? part!.title} — The Architecture of Rule`}
+  description={series?.dek ?? part!.scope}
+>
+  {series ? (
     <>
-      <p class="kicker">Part {part.number - 1}</p>
-      <h1>{part.title}</h1>
-      <p class="dek">{part.scope}</p>
-      <ul class="catalog">
-        {part.countries.map((country) => (
-          <li>
-            <a href={withBase(`/episodes/${part.slug}/${country.slug}`)}>
-              <span>{country.name}</span>
-              <small>{country.standing ?? 'Country dossier'}</small>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </>
-  ) : (
-    <>
-      <p class="kicker">Season 1</p>
-      <h1>The forms</h1>
-      <p class="dek">Twelve episodes on how a government can be built. Every later part uses these words.</p>
+      <p class="kicker">Season {series.order}</p>
+      <h1>{series.title}</h1>
+      <p class="dek">{series.dek}</p>
       <ol class="catalog">
-        {forms.map((episode) => (
+        {series.episodes.map((episode) => (
           <li>
-            <a href={withBase(`/episodes/the-forms/${episode.slug}`)}>
+            <a href={withBase(`/episodes/${series.slug}/${episode.slug}`)}>
               <span>{episode.title}</span>
               <small>{episode.logline}</small>
             </a>
           </li>
         ))}
       </ol>
+    </>
+  ) : (
+    <>
+      <p class="kicker">{isAmericasPart(part!.slug) ? 'The Americas' : `Part ${part!.number - 1}`}</p>
+      <h1>{part!.title}</h1>
+      <p class="dek">{part!.scope}</p>
+      <ul class="catalog">
+        {part!.countries.map((country) => {
+          const dossier = getCountryEpisode(part!.slug, country.slug);
+          return (
+            <li>
+              <a href={withBase(`/episodes/${part!.slug}/${country.slug}`)}>
+                <span>{country.name}</span>
+                <small>{dossier?.written ? dossier.logline : country.standing ?? 'Country dossier not written yet'}</small>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </>
   )}
 </Layout>

@@ -1,19 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { COUNTRY_SECTIONS } from '../lib/markdown';
+import { withBase } from '../lib/base';
 ---
 
 <Layout title="How to read an episode — The Architecture of Rule">
   <p class="kicker">How to read</p>
   <h1>The same twelve questions</h1>
-  <p class="dek">A country episode does not invent a system. It reads the constitution, the electoral law, and one official result, then answers these questions in this order.</p>
+  <p class="dek">Watch the intro, the origins, and the forms first. A country episode then answers these questions in this order, from the constitution and the electoral law.</p>
   <ol class="catalog plain">
     {COUNTRY_SECTIONS.map((section) => (
       <li><span>{section}</span></li>
     ))}
   </ol>
+  <h2>Order</h2>
+  <p><a href={withBase('/seasons/intro')}>Intro</a> → <a href={withBase('/seasons/origins')}>Origins</a> → <a href={withBase('/seasons/the-forms')}>Forms</a> → <a href={withBase('/seasons/northern-america')}>Americas</a>.</p>
   <h2>What the series will not do</h2>
   <p>It will not score a country, predict a winner, or treat a season of the year as a polling day. A disputed border stays a claim. Taiwan, Kosovo, Palestine, and the Holy See are outside the member list, and their episodes say so.</p>
-  <h2>The weekend desk</h2>
-  <p>Democracy This Weekend uses these dossiers. Saturday explains the country. Sunday explains the ballot. The documentary keeps the system. The weekend show adds only the date, the confidence of that date, and the argument of that round.</p>
 </Layout>

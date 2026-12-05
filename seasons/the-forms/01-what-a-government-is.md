@@ -24,4 +24,4 @@ A constitution may be one document, several laws, and a set of conventions that 
 
 ## What a later episode must answer
 
-Every country episode uses the same twelve parts: where the state sits, the name of the system, the executive, the legislature, how the office is filled, the term, the limit on power, the parties, what an election cannot change, one recent test told as procedure, the mistake a viewer is likely to make, and the sources. Season 1 exists so those words mean the same thing in South America as in West Asia.
+Every country episode uses the same twelve parts: where the state sits, the name of the system, the executive, the legislature, how the office is filled, the term, the limit on power, the parties, what an election cannot change, one recent test told as procedure, the mistake a viewer is likely to make, and the sources. The intro and the origins seasons come before this one. The forms season exists so those words mean the same thing in South America as in West Asia.

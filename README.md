@@ -2,11 +2,16 @@
 
 A documentary series on how each country is governed: what kind of state it is, who holds office, and how that office is filled.
 
-The main sequence is the 193 UN member states, one episode each. A last short season covers governments outside that list whose status is disputed, and says so. State and provincial governments stay with the weekend desk, Democracy This Weekend.
+## Order of the series
 
-The twelve form episodes are in [seasons/the-forms](seasons/the-forms). The 193 UN member states are then divided into geographic parts — Northern America, Central America, the Caribbean, South America, the four parts of Europe, West Asia, Central Asia, South Asia, Southeast Asia, East Asia, the five parts of Africa, and the Pacific. The division follows the UN geographic scheme, so Mexico is with Central America, Iran with South Asia, and Türkiye with West Asia. Taiwan, Kosovo, Palestine, and the Holy See are a final part, each with its status named.
+1. **The intro** — five episodes on the kinds of government the world uses now.
+2. **Origins of the idea** — from bands and villages to cities, law, empire, assemblies, and the modern state.
+3. **The forms** — today’s machines in detail: parliamentary, presidential, semi-presidential, monarchy, federation, parties, rounds, and the rest.
+4. **The countries** — one episode per UN member state, beginning with the Americas (Northern America, Central America, the Caribbean, South America), then the rest of the world by geographic part. A last short part covers governments outside the member list and names that status.
 
-A country episode uses the same twelve parts every time. The blank is [seasons/country-episode-template.md](seasons/country-episode-template.md). Country dossiers are listed on the site and filled in part by part.
+State and provincial governments stay with the weekend desk, [Democracy This Weekend](https://abhinav-knowledge-base.github.io/Democracy-This-Weekend/).
+
+A country episode uses the same twelve parts every time. The blank is [seasons/country-episode-template.md](seasons/country-episode-template.md).
 
 From `website`:
 

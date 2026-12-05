@@ -29,8 +29,10 @@ const path = Astro.url.pathname;
         <a class="brand" href={withBase('/')}>The Architecture of Rule</a>
         <nav class="desktop-nav" aria-label="Sections">
           <a href={withBase('/')} aria-current={path.endsWith('/The-Architecture-of-Rule/') || path.endsWith('/The-Architecture-of-Rule') ? 'page' : undefined}>Home</a>
-          <a href={withBase('/seasons/the-forms')}>The forms</a>
-          <a href={withBase('/parts')}>The parts</a>
+          <a href={withBase('/seasons/intro')}>Intro</a>
+          <a href={withBase('/seasons/origins')}>Origins</a>
+          <a href={withBase('/seasons/the-forms')}>Forms</a>
+          <a href={withBase('/seasons/northern-america')}>Americas</a>
           <a href={withBase('/guide')}>How to read</a>
         </nav>
       </div>

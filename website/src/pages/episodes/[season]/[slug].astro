@@ -1,33 +1,35 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { getFormEpisode, getFormEpisodes } from '../../../lib/forms';
+import { getAllSeriesEpisodes, getSeriesEpisode } from '../../../lib/seasons';
 import { WORLD_PARTS, getCountry } from '../../../lib/parts';
-import { countryDossier, parseMarkdown } from '../../../lib/markdown';
+import { getCountryEpisode } from '../../../lib/countries';
+import { parseMarkdown } from '../../../lib/markdown';
 import { withBase } from '../../../lib/base';
 
 export function getStaticPaths() {
-  const forms = getFormEpisodes().map((episode) => ({
-    params: { season: 'the-forms', slug: episode.slug },
+  const series = getAllSeriesEpisodes().map((episode) => ({
+    params: { season: episode.seasonSlug, slug: episode.slug },
   }));
   const countries = WORLD_PARTS.flatMap((part) =>
     part.countries.map((country) => ({
       params: { season: part.slug, slug: country.slug },
     })),
   );
-  return [...forms, ...countries];
+  return [...series, ...countries];
 }
 
 const { season, slug } = Astro.params;
-const form = season === 'the-forms' ? getFormEpisode(slug as string) : undefined;
-const placed = season === 'the-forms' ? undefined : getCountry(season as string, slug as string);
-if (!form && !placed) throw new Error(`Missing episode ${season}/${slug}`);
+const seriesEpisode = getSeriesEpisode(season as string, slug as string);
+const countryEpisode = seriesEpisode ? undefined : getCountryEpisode(season as string, slug as string);
+const placed = seriesEpisode ? undefined : getCountry(season as string, slug as string);
+if (!seriesEpisode && !countryEpisode) throw new Error(`Missing episode ${season}/${slug}`);
 
-const title = form?.title ?? placed!.country.name;
-const logline = form?.logline ?? `${placed!.country.name} is covered in ${placed!.part.title}.`;
-const raw = form?.body ?? countryDossier(placed!.country.name, placed!.part.title, placed!.country.standing);
+const title = seriesEpisode?.title ?? countryEpisode!.title;
+const logline = seriesEpisode?.logline ?? countryEpisode!.logline;
+const raw = seriesEpisode?.body ?? countryEpisode!.body;
 const { html, toc } = parseMarkdown(raw);
-const parentHref = form ? '/seasons/the-forms' : `/seasons/${placed!.part.slug}`;
-const parentLabel = form ? 'The forms' : placed!.part.title;
+const parentHref = seriesEpisode ? `/seasons/${seriesEpisode.seasonSlug}` : `/seasons/${placed!.part.slug}`;
+const parentLabel = seriesEpisode ? seriesEpisode.seasonTitle : placed!.part.title;
 ---
 
 <Layout title={`${title} — The Architecture of Rule`} description={logline}>
