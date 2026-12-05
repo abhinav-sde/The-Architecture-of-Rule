@@ -1,7 +1,14 @@
 ---
 import { getSeriesSeasons } from '../lib/seasons';
 import { WORLD_PARTS } from '../lib/parts';
-import { AMERICAS_PARTS, EUROPE_PARTS, AFRICA_PARTS, ASIA_PARTS } from '../lib/countries';
+import {
+  AMERICAS_PARTS,
+  EUROPE_PARTS,
+  AFRICA_PARTS,
+  ASIA_PARTS,
+  PACIFIC_PARTS,
+  OUTSIDE_PARTS,
+} from '../lib/countries';
 import { withBase } from '../lib/base';
 
 const seasons = getSeriesSeasons();
@@ -9,6 +16,8 @@ const americas = WORLD_PARTS.filter((part) => (AMERICAS_PARTS as readonly string
 const europe = WORLD_PARTS.filter((part) => (EUROPE_PARTS as readonly string[]).includes(part.slug));
 const africa = WORLD_PARTS.filter((part) => (AFRICA_PARTS as readonly string[]).includes(part.slug));
 const asia = WORLD_PARTS.filter((part) => (ASIA_PARTS as readonly string[]).includes(part.slug));
+const pacific = WORLD_PARTS.filter((part) => (PACIFIC_PARTS as readonly string[]).includes(part.slug));
+const outside = WORLD_PARTS.filter((part) => (OUTSIDE_PARTS as readonly string[]).includes(part.slug));
 const path = Astro.url.pathname;
 const tab = path.includes('/intro') || path.includes('/origins') || path.includes('/the-forms')
   ? 'forms'
@@ -20,11 +29,13 @@ const tab = path.includes('/intro') || path.includes('/origins') || path.include
         ? 'asia'
         : path.includes('/northern-america') || path.includes('/central-america') || path.includes('/the-caribbean') || path.includes('/south-america')
           ? 'parts'
-          : path.includes('/parts') || path.includes('/seasons/') || path.includes('/episodes/')
-            ? 'parts'
-            : path.includes('/guide')
-              ? 'index'
-              : 'home';
+          : path.includes('/the-pacific') || path.includes('/outside-the-member-list')
+            ? 'index'
+            : path.includes('/parts') || path.includes('/seasons/') || path.includes('/episodes/')
+              ? 'parts'
+              : path.includes('/guide')
+                ? 'index'
+                : 'home';
 ---
 
 <div id="site-index-backdrop" class="site-index-backdrop" hidden></div>
@@ -92,6 +103,28 @@ const tab = path.includes('/intro') || path.includes('/origins') || path.include
         <a href={withBase(`/seasons/${part.slug}`)}>
           <span>{part.title}</span>
           <small>{part.countries.length} countries</small>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="index-label">The Pacific</p>
+  <ul class="index-list">
+    {pacific.map((part) => (
+      <li>
+        <a href={withBase(`/seasons/${part.slug}`)}>
+          <span>{part.title}</span>
+          <small>{part.countries.length} countries</small>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="index-label">Outside the member list</p>
+  <ul class="index-list">
+    {outside.map((part) => (
+      <li>
+        <a href={withBase(`/seasons/${part.slug}`)}>
+          <span>{part.title}</span>
+          <small>{part.countries.length} entries</small>
         </a>
       </li>
     ))}

@@ -11,7 +11,7 @@ export interface CountryEpisode {
 }
 
 const files = import.meta.glob(
-  '../../../seasons/{northern-america,central-america,the-caribbean,south-america,northern-europe,western-europe,southern-europe,eastern-europe,north-africa,west-africa,central-africa,east-africa,southern-africa,west-asia,central-asia,south-asia,southeast-asia,east-asia}/*.md',
+  '../../../seasons/{northern-america,central-america,the-caribbean,south-america,northern-europe,western-europe,southern-europe,eastern-europe,north-africa,west-africa,central-africa,east-africa,southern-africa,west-asia,central-asia,south-asia,southeast-asia,east-asia,the-pacific,outside-the-member-list}/*.md',
   {
     query: '?raw',
     import: 'default',
@@ -82,6 +82,8 @@ export const ASIA_PARTS = [
   'southeast-asia',
   'east-asia',
 ] as const;
+export const PACIFIC_PARTS = ['the-pacific'] as const;
+export const OUTSIDE_PARTS = ['outside-the-member-list'] as const;
 
 export function isAmericasPart(slug: string): boolean {
   return (AMERICAS_PARTS as readonly string[]).includes(slug);
@@ -97,4 +99,12 @@ export function isAfricaPart(slug: string): boolean {
 
 export function isAsiaPart(slug: string): boolean {
   return (ASIA_PARTS as readonly string[]).includes(slug);
+}
+
+export function isPacificPart(slug: string): boolean {
+  return (PACIFIC_PARTS as readonly string[]).includes(slug);
+}
+
+export function isOutsidePart(slug: string): boolean {
+  return (OUTSIDE_PARTS as readonly string[]).includes(slug);
 }
