@@ -2,7 +2,15 @@
 import Layout from '../../layouts/Layout.astro';
 import { getSeriesSeason, getSeriesSeasons } from '../../lib/seasons';
 import { WORLD_PARTS, getPart } from '../../lib/parts';
-import { getCountryEpisode, isAmericasPart, isEuropePart } from '../../lib/countries';
+import {
+  getCountryEpisode,
+  isAmericasPart,
+  isEuropePart,
+  isAfricaPart,
+  isAsiaPart,
+  isPacificPart,
+  isOutsidePart,
+} from '../../lib/countries';
 import { withBase } from '../../lib/base';
 
 export function getStaticPaths() {
@@ -16,6 +24,16 @@ const { slug } = Astro.params;
 const series = getSeriesSeason(slug as string);
 const part = series ? undefined : getPart(slug as string);
 if (!series && !part) throw new Error(`Unknown season or part: ${slug}`);
+
+function partKicker(partSlug: string): string {
+  if (isAmericasPart(partSlug)) return 'The Americas';
+  if (isEuropePart(partSlug)) return 'Europe';
+  if (isAfricaPart(partSlug)) return 'Africa';
+  if (isAsiaPart(partSlug)) return 'Asia';
+  if (isPacificPart(partSlug)) return 'The Pacific';
+  if (isOutsidePart(partSlug)) return 'Outside the member list';
+  return `Part ${getPart(partSlug)?.number ?? ''}`;
+}
 ---
 
 <Layout
@@ -40,7 +58,7 @@ if (!series && !part) throw new Error(`Unknown season or part: ${slug}`);
     </>
   ) : (
     <>
-      <p class="kicker">{isAmericasPart(part!.slug) ? 'The Americas' : isEuropePart(part!.slug) ? 'Europe' : `Part ${part!.number - 1}`}</p>
+      <p class="kicker">{partKicker(part!.slug)}</p>
       <h1>{part!.title}</h1>
       <p class="dek">{part!.scope}</p>
       <ul class="catalog">

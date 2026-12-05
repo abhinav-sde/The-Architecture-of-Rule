@@ -36,9 +36,9 @@ const parentLabel = seriesEpisode ? seriesEpisode.seasonTitle : placed!.part.tit
   <p class="kicker"><a href={withBase(parentHref)}>{parentLabel}</a></p>
   <h1>{title}</h1>
   <p class="dek">{logline}</p>
-  <div class="reader">
+  <div class="reader-layout reader">
     {toc.length > 0 && (
-      <aside>
+      <aside class="reader-sidebar">
         <p class="index-label">On this page</p>
         <ul class="toc">
           {toc.map((item) => (
@@ -49,6 +49,6 @@ const parentLabel = seriesEpisode ? seriesEpisode.seasonTitle : placed!.part.tit
         </ul>
       </aside>
     )}
-    <article class="prose" set:html={html} />
+    <article class="reader-main prose" set:html={html} />
   </div>
 </Layout>
