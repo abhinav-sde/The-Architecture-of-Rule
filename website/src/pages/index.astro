@@ -2,28 +2,33 @@
 import Layout from '../layouts/Layout.astro';
 import { getSeriesSeasons } from '../lib/seasons';
 import { WORLD_PARTS, memberCount } from '../lib/parts';
-import { AMERICAS_PARTS } from '../lib/countries';
+import { AMERICAS_PARTS, EUROPE_PARTS } from '../lib/countries';
 import { withBase } from '../lib/base';
 
 const seasons = getSeriesSeasons();
 const first = seasons[0]?.episodes[0];
 const americas = WORLD_PARTS.filter((part) => (AMERICAS_PARTS as readonly string[]).includes(part.slug));
-const later = WORLD_PARTS.filter((part) => !(AMERICAS_PARTS as readonly string[]).includes(part.slug));
+const europe = WORLD_PARTS.filter((part) => (EUROPE_PARTS as readonly string[]).includes(part.slug));
+const later = WORLD_PARTS.filter(
+  (part) =>
+    !(AMERICAS_PARTS as readonly string[]).includes(part.slug) &&
+    !(EUROPE_PARTS as readonly string[]).includes(part.slug),
+);
 ---
 
 <Layout title="The Architecture of Rule" description="How each country is governed: the form of the state, the offices, and how those offices are filled.">
   <p class="kicker">Documentary</p>
   <h1>The Architecture of Rule</h1>
-  <p class="dek">How each country is governed. First the kinds of government on today’s map, then the long history of the idea, then the forms in detail — then the countries, beginning with the Americas.</p>
+  <p class="dek">How each country is governed. First the kinds of government on today’s map, then the long history of the idea, then the forms in detail — then the countries, beginning with the Americas and Europe.</p>
   <p class="actions">
     {first && <a class="button" href={withBase(`/episodes/intro/${first.slug}`)}>Start with the intro</a>}
-    <a class="button quiet" href={withBase('/seasons/northern-america')}>Open the Americas</a>
+    <a class="button quiet" href={withBase('/seasons/northern-europe')}>Open Europe</a>
   </p>
   <dl class="facts">
     <div><dt>Member states</dt><dd>{memberCount()}</dd></div>
     <div><dt>Opening seasons</dt><dd>{seasons.length}</dd></div>
-    <div><dt>Americas countries</dt><dd>{americas.reduce((n, p) => n + p.countries.length, 0)}</dd></div>
-    <div><dt>Questions in every country episode</dt><dd>12</dd></div>
+    <div><dt>Americas</dt><dd>{americas.reduce((n, p) => n + p.countries.length, 0)}</dd></div>
+    <div><dt>Europe</dt><dd>{europe.reduce((n, p) => n + p.countries.length, 0)}</dd></div>
   </dl>
 
   <section>
@@ -43,7 +48,7 @@ const later = WORLD_PARTS.filter((part) => !(AMERICAS_PARTS as readonly string[]
 
   <section>
     <h2>The Americas</h2>
-    <p class="note">Country episodes begin here: Northern America, Central America, the Caribbean, and South America.</p>
+    <p class="note">Northern America, Central America, the Caribbean, and South America.</p>
     <ul class="part-grid">
       {americas.map((part) => (
         <li>
@@ -57,8 +62,23 @@ const later = WORLD_PARTS.filter((part) => !(AMERICAS_PARTS as readonly string[]
   </section>
 
   <section>
+    <h2>Europe</h2>
+    <p class="note">Northern, Western, Southern, and Eastern Europe under the UN geographic scheme.</p>
+    <ul class="part-grid">
+      {europe.map((part) => (
+        <li>
+          <a href={withBase(`/seasons/${part.slug}`)}>
+            <span>{part.title}</span>
+            <small>{part.countries.length}</small>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
     <h2>Later parts of the world</h2>
-    <p class="note">Listed and waiting. Dossiers are filled after the Americas.</p>
+    <p class="note">Listed and waiting. Dossiers are filled after Europe.</p>
     <ul class="part-grid">
       {later.map((part) => (
         <li>

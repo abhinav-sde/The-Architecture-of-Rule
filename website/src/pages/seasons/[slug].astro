@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { getSeriesSeason, getSeriesSeasons } from '../../lib/seasons';
 import { WORLD_PARTS, getPart } from '../../lib/parts';
-import { getCountryEpisode, isAmericasPart } from '../../lib/countries';
+import { getCountryEpisode, isAmericasPart, isEuropePart } from '../../lib/countries';
 import { withBase } from '../../lib/base';
 
 export function getStaticPaths() {
@@ -40,7 +40,7 @@ if (!series && !part) throw new Error(`Unknown season or part: ${slug}`);
     </>
   ) : (
     <>
-      <p class="kicker">{isAmericasPart(part!.slug) ? 'The Americas' : `Part ${part!.number - 1}`}</p>
+      <p class="kicker">{isAmericasPart(part!.slug) ? 'The Americas' : isEuropePart(part!.slug) ? 'Europe' : `Part ${part!.number - 1}`}</p>
       <h1>{part!.title}</h1>
       <p class="dek">{part!.scope}</p>
       <ul class="catalog">
