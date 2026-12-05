@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getFormEpisodes } from '../lib/forms';
+import { WORLD_PARTS, memberCount } from '../lib/parts';
+import { withBase } from '../lib/base';
+
+const forms = getFormEpisodes();
+const first = forms[0];
+---
+
+<Layout title="The Architecture of Rule" description="How each country is governed: the form of the state, the offices, and how those offices are filled.">
+  <p class="kicker">Documentary</p>
+  <h1>The Architecture of Rule</h1>
+  <p class="dek">How each country is governed. One episode for each state, after a season that fixes the words the series will use.</p>
+  <p class="actions">
+    {first && <a class="button" href={withBase(`/episodes/the-forms/${first.slug}`)}>Start with what a government is</a>}
+    <a class="button quiet" href={withBase('/parts')}>Browse {WORLD_PARTS.length} parts of the world</a>
+  </p>
+  <dl class="facts">
+    <div><dt>Member states</dt><dd>{memberCount()}</dd></div>
+    <div><dt>Parts of the world</dt><dd>{WORLD_PARTS.length - 1}</dd></div>
+    <div><dt>Form episodes</dt><dd>{forms.length}</dd></div>
+    <div><dt>Questions in every country episode</dt><dd>12</dd></div>
+  </dl>
+
+  <section>
+    <h2>The forms</h2>
+    <p class="note">These twelve episodes are the vocabulary. Country episodes assume them.</p>
+    <ol class="catalog">
+      {forms.map((episode) => (
+        <li>
+          <a href={withBase(`/episodes/the-forms/${episode.slug}`)}>
+            <span>{episode.title}</span>
+            <small>{episode.logline}</small>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section>
+    <h2>The parts</h2>
+    <p class="note">The 193 member states are divided by the UN geographic scheme. Mexico is with Central America, Iran with South Asia, and Türkiye with West Asia.</p>
+    <ul class="part-grid">
+      {WORLD_PARTS.map((part) => (
+        <li>
+          <a href={withBase(`/seasons/${part.slug}`)}>
+            <span>{part.title}</span>
+            <small>{part.countries.length}</small>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

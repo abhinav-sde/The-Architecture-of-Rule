@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import SiteTabs from '../components/SiteTabs.astro';
+import { withBase } from '../lib/base';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'A documentary on how each country is governed.' } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#141614" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,460;7..72,560&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href={withBase('/')}>The Architecture of Rule</a>
+        <nav class="desktop-nav" aria-label="Sections">
+          <a href={withBase('/')} aria-current={path.endsWith('/The-Architecture-of-Rule/') || path.endsWith('/The-Architecture-of-Rule') ? 'page' : undefined}>Home</a>
+          <a href={withBase('/seasons/the-forms')}>The forms</a>
+          <a href={withBase('/parts')}>The parts</a>
+          <a href={withBase('/guide')}>How to read</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Each country episode answers the same twelve questions. A fact that is not in the cited law is said to be missing.</p>
+      </div>
+    </footer>
+    <SiteTabs />
+  </body>
+</html>

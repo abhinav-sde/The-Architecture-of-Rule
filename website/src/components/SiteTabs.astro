@@ -1,0 +1,111 @@
+---
+import { getFormEpisodes } from '../lib/forms';
+import { WORLD_PARTS } from '../lib/parts';
+import { withBase } from '../lib/base';
+
+const forms = getFormEpisodes();
+const path = Astro.url.pathname;
+const tab = path.includes('/the-forms') ? 'forms' : path.includes('/parts') || path.includes('/seasons/') ? 'parts' : path.includes('/guide') ? 'index' : 'home';
+---
+
+<div id="site-index-backdrop" class="site-index-backdrop" hidden></div>
+<div id="site-index-sheet" class="site-index-sheet" role="dialog" aria-modal="true" aria-labelledby="site-index-title" hidden>
+  <div class="site-index-grabber" aria-hidden="true"></div>
+  <div class="site-index-head">
+    <div>
+      <p class="kicker">The Architecture of Rule</p>
+      <h2 id="site-index-title">Site index</h2>
+    </div>
+    <button id="site-index-close" type="button">Close</button>
+  </div>
+  <div id="page-index-block" hidden>
+    <p class="index-label">On this page</p>
+    <ul id="page-index-list" class="index-list"></ul>
+  </div>
+  <p class="index-label">The forms</p>
+  <ul class="index-list">
+    {forms.map((episode) => (
+      <li><a href={withBase(`/episodes/the-forms/${episode.slug}`)}><span>{episode.number}. {episode.title}</span></a></li>
+    ))}
+  </ul>
+  <p class="index-label">Parts of the world</p>
+  <ul class="index-list">
+    {WORLD_PARTS.map((part) => (
+      <li>
+        <a href={withBase(`/seasons/${part.slug}`)}>
+          <span>{part.title}</span>
+          <small>{part.countries.length} countries</small>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<nav class="site-tabs" aria-label="Primary">
+  <a class:list={['site-tab', { 'is-active': tab === 'home' }]} href={withBase('/')}>
+    <span>Home</span>
+  </a>
+  <a class:list={['site-tab', { 'is-active': tab === 'forms' }]} href={withBase('/seasons/the-forms')}>
+    <span>Forms</span>
+  </a>
+  <a class:list={['site-tab', { 'is-active': tab === 'parts' }]} href={withBase('/parts')}>
+    <span>Parts</span>
+  </a>
+  <button id="site-index-open" class:list={['site-tab', { 'is-active': tab === 'index' }]} type="button" aria-expanded="false" aria-controls="site-index-sheet">
+    <span>Index</span>
+  </button>
+</nav>
+
+<script>
+  const openBtn = document.getElementById('site-index-open');
+  const closeBtn = document.getElementById('site-index-close');
+  const sheet = document.getElementById('site-index-sheet');
+  const backdrop = document.getElementById('site-index-backdrop');
+  const pageBlock = document.getElementById('page-index-block');
+  const pageList = document.getElementById('page-index-list');
+  if (openBtn && sheet && backdrop) {
+    const fill = () => {
+      if (!pageBlock || !pageList) return;
+      pageList.innerHTML = '';
+      const headings = document.querySelectorAll('main h2');
+      headings.forEach((heading) => {
+        if (!(heading instanceof HTMLElement) || !heading.id) return;
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = `#${heading.id}`;
+        link.textContent = heading.textContent?.trim() || 'Section';
+        link.addEventListener('click', () => close());
+        item.appendChild(link);
+        pageList.appendChild(item);
+      });
+      pageBlock.hidden = headings.length === 0;
+    };
+    const open = () => {
+      fill();
+      sheet.hidden = false;
+      backdrop.hidden = false;
+      requestAnimationFrame(() => {
+        sheet.classList.add('is-open');
+        backdrop.classList.add('is-open');
+      });
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('index-open');
+    };
+    const close = () => {
+      sheet.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('index-open');
+      window.setTimeout(() => {
+        if (!sheet.classList.contains('is-open')) {
+          sheet.hidden = true;
+          backdrop.hidden = true;
+        }
+      }, 220);
+    };
+    openBtn.addEventListener('click', () => (openBtn.getAttribute('aria-expanded') === 'true' ? close() : open()));
+    closeBtn?.addEventListener('click', close);
+    backdrop.addEventListener('click', close);
+    sheet.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+  }
+</script>

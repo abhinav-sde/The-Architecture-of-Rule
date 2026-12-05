@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getFormEpisodes } from '../../lib/forms';
+import { WORLD_PARTS, getPart } from '../../lib/parts';
+import { withBase } from '../../lib/base';
+
+export function getStaticPaths() {
+  return [{ params: { slug: 'the-forms' } }, ...WORLD_PARTS.map((part) => ({ params: { slug: part.slug } }))];
+}
+
+const { slug } = Astro.params;
+const forms = slug === 'the-forms' ? getFormEpisodes() : [];
+const part = slug === 'the-forms' ? undefined : getPart(slug as string);
+if (slug !== 'the-forms' && !part) throw new Error(`Unknown part: ${slug}`);
+---
+
+<Layout title={`${part?.title ?? 'The forms'} — The Architecture of Rule`} description={part?.scope ?? 'Twelve episodes that fix the words the series uses.'}>
+  {part ? (
+    <>
+      <p class="kicker">Part {part.number - 1}</p>
+      <h1>{part.title}</h1>
+      <p class="dek">{part.scope}</p>
+      <ul class="catalog">
+        {part.countries.map((country) => (
+          <li>
+            <a href={withBase(`/episodes/${part.slug}/${country.slug}`)}>
+              <span>{country.name}</span>
+              <small>{country.standing ?? 'Country dossier'}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  ) : (
+    <>
+      <p class="kicker">Season 1</p>
+      <h1>The forms</h1>
+      <p class="dek">Twelve episodes on how a government can be built. Every later part uses these words.</p>
+      <ol class="catalog">
+        {forms.map((episode) => (
+          <li>
+            <a href={withBase(`/episodes/the-forms/${episode.slug}`)}>
+              <span>{episode.title}</span>
+              <small>{episode.logline}</small>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </>
+  )}
+</Layout>

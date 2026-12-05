@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { WORLD_PARTS, memberCount } from '../lib/parts';
+import { withBase } from '../lib/base';
+---
+
+<Layout title="Parts of the world — The Architecture of Rule" description="The series divides the world into geographic parts, then gives each country its own episode.">
+  <p class="kicker">The parts</p>
+  <h1>Where each country sits</h1>
+  <p class="dek">{memberCount()} UN member states, grouped by the UN geographic scheme, plus a last part for governments outside that list.</p>
+  <ul class="catalog">
+    {WORLD_PARTS.map((part) => (
+      <li>
+        <a href={withBase(`/seasons/${part.slug}`)}>
+          <span>{part.title}</span>
+          <small>{part.scope} {part.countries.length} episodes.</small>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Layout>
