@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { getSeriesSeasons } from '../lib/seasons';
 import { WORLD_PARTS, memberCount } from '../lib/parts';
-import { AMERICAS_PARTS, EUROPE_PARTS, AFRICA_PARTS, WEST_CENTRAL_ASIA_PARTS } from '../lib/countries';
+import { AMERICAS_PARTS, EUROPE_PARTS, AFRICA_PARTS, ASIA_PARTS } from '../lib/countries';
 import { withBase } from '../lib/base';
 
 const seasons = getSeriesSeasons();
@@ -10,25 +10,23 @@ const first = seasons[0]?.episodes[0];
 const americas = WORLD_PARTS.filter((part) => (AMERICAS_PARTS as readonly string[]).includes(part.slug));
 const europe = WORLD_PARTS.filter((part) => (EUROPE_PARTS as readonly string[]).includes(part.slug));
 const africa = WORLD_PARTS.filter((part) => (AFRICA_PARTS as readonly string[]).includes(part.slug));
-const westCentralAsia = WORLD_PARTS.filter((part) =>
-  (WEST_CENTRAL_ASIA_PARTS as readonly string[]).includes(part.slug),
-);
+const asia = WORLD_PARTS.filter((part) => (ASIA_PARTS as readonly string[]).includes(part.slug));
 const later = WORLD_PARTS.filter(
   (part) =>
     !(AMERICAS_PARTS as readonly string[]).includes(part.slug) &&
     !(EUROPE_PARTS as readonly string[]).includes(part.slug) &&
     !(AFRICA_PARTS as readonly string[]).includes(part.slug) &&
-    !(WEST_CENTRAL_ASIA_PARTS as readonly string[]).includes(part.slug),
+    !(ASIA_PARTS as readonly string[]).includes(part.slug),
 );
 ---
 
 <Layout title="The Architecture of Rule" description="How each country is governed: the form of the state, the offices, and how those offices are filled.">
   <p class="kicker">Documentary</p>
   <h1>The Architecture of Rule</h1>
-  <p class="dek">How each country is governed. First the kinds of government on today’s map, then the long history of the idea, then the forms in detail — then the countries, through the Americas, Europe, Africa, and West and Central Asia.</p>
+  <p class="dek">How each country is governed. First the kinds of government on today’s map, then the long history of the idea, then the forms in detail — then the countries across the Americas, Europe, Africa, and Asia.</p>
   <p class="actions">
     {first && <a class="button" href={withBase(`/episodes/intro/${first.slug}`)}>Start with the intro</a>}
-    <a class="button quiet" href={withBase('/seasons/west-asia')}>Open West Asia</a>
+    <a class="button quiet" href={withBase('/seasons/south-asia')}>Open South Asia</a>
   </p>
   <dl class="facts">
     <div><dt>Member states</dt><dd>{memberCount()}</dd></div>
@@ -36,7 +34,7 @@ const later = WORLD_PARTS.filter(
     <div><dt>Americas</dt><dd>{americas.reduce((n, p) => n + p.countries.length, 0)}</dd></div>
     <div><dt>Europe</dt><dd>{europe.reduce((n, p) => n + p.countries.length, 0)}</dd></div>
     <div><dt>Africa</dt><dd>{africa.reduce((n, p) => n + p.countries.length, 0)}</dd></div>
-    <div><dt>W. &amp; C. Asia</dt><dd>{westCentralAsia.reduce((n, p) => n + p.countries.length, 0)}</dd></div>
+    <div><dt>Asia</dt><dd>{asia.reduce((n, p) => n + p.countries.length, 0)}</dd></div>
   </dl>
 
   <section>
@@ -100,10 +98,10 @@ const later = WORLD_PARTS.filter(
   </section>
 
   <section>
-    <h2>West and Central Asia</h2>
-    <p class="note">The Arabian Peninsula, Levant, Mesopotamia, Anatolia, the Caucasus states placed here, and the five Central Asian republics.</p>
+    <h2>Asia</h2>
+    <p class="note">West, Central, South, Southeast, and East Asia under the UN geographic scheme.</p>
     <ul class="part-grid">
-      {westCentralAsia.map((part) => (
+      {asia.map((part) => (
         <li>
           <a href={withBase(`/seasons/${part.slug}`)}>
             <span>{part.title}</span>
@@ -116,7 +114,7 @@ const later = WORLD_PARTS.filter(
 
   <section>
     <h2>Later parts of the world</h2>
-    <p class="note">South, Southeast, and East Asia, the Pacific, and governments outside the member list — listed and waiting.</p>
+    <p class="note">The Pacific, and governments outside the member list — listed and waiting.</p>
     <ul class="part-grid">
       {later.map((part) => (
         <li>
