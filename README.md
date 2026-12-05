@@ -16,4 +16,4 @@ npm run dev
 npm run build
 ```
 
-The site is served at `http://localhost:4321/The-Architecture-of-Rule/`.
+The site is published at https://abhinav-sde.github.io/The-Architecture-of-Rule/
